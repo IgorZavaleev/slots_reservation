@@ -22,6 +22,12 @@ symfony local:server:start
 
 ### ОБРАЩЕНИЯ К API
 
+#### список слотов
+
+```bash
+curl --location 'localhost:8000/slots/availability'
+```
+
 #### создание холда 1
 
 ```bash
