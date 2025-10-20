@@ -3,6 +3,10 @@
 - **PHP 8.3**
 - **MySQL 8+**
 - **Symfony CLI** - [Инструкция тут](https://symfony.com/download)
+- в файле .env указано корректное подключение к БД
+```dotenv
+  DATABASE_URL="mysql://root:pass@127.0.0.1:3306/slots_reservation?serverVersion=5.7"
+```
 
 # КОМАНДЫ
 
