@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DoctrineMigrations;
+
+use Doctrine\DBAL\Schema\Schema;
+use Doctrine\Migrations\AbstractMigration;
+
+final class Version20240101000003CreateCacheTable extends AbstractMigration
+{
+    public function up(Schema $schema): void
+    {
+        $this->addSql('
+            CREATE TABLE cache_items (
+                item_id VARBINARY(255) NOT NULL,
+                item_data MEDIUMBLOB NOT NULL,
+                item_lifetime INT UNSIGNED DEFAULT NULL,
+                item_time INT UNSIGNED NOT NULL,
+                PRIMARY KEY(item_id)
+            ) ENGINE = InnoDB
+        ');
+    }
+
+    public function down(Schema $schema): void
+    {
+        $this->addSql('DROP TABLE cache_items');
+    }
+}

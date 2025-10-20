@@ -1,5 +1,19 @@
-controllers:
-    resource:
-        path: ../src/Controller/
-        namespace: App\Controller
-    type: attribute
+slots_availability:
+    path: /slots/availability
+    controller: App\Controller\AvailabilityController::getAvailability
+    methods: GET
+
+slot_hold:
+    path: /slots/{id}/hold
+    controller: App\Controller\HoldController::createHold
+    methods: POST
+
+hold_confirm:
+    path: /holds/{id}/confirm
+    controller: App\Controller\HoldController::confirmHold
+    methods: POST
+
+hold_cancel:
+    path: /holds/{id}
+    controller: App\Controller\HoldController::cancelHold
+    methods: DELETE
